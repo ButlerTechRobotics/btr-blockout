@@ -78,7 +78,8 @@ select.tb{padding-right:6px}
 
 aside{background:var(--panel);min-height:0;overflow:auto}
 #lib{grid-area:lib;border-right:1px solid var(--line);padding:12px 12px 20px}
-#props{grid-area:props;border-left:1px solid var(--line);padding:12px 14px 20px}
+#props{grid-area:props;border-left:1px solid var(--line);padding:12px 14px 20px;overflow-x:hidden}
+#props .tb{white-space:normal}
 h3{font:700 12px var(--f-cond);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px;display:flex;align-items:center;gap:6px}
 h3::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--btr-orange);flex:none}
 h3:first-child{margin-top:0}
@@ -199,6 +200,60 @@ body.present .coach{display:none}
 .choice[aria-pressed="true"] i{border-color:var(--accent);background:radial-gradient(var(--accent) 45%,transparent 50%)}
 .modebadge{font:700 11px var(--f-cond);letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:2px 8px;color:var(--muted)}
 @media (prefers-reduced-motion: reduce){ #toast{transition:none} }
+
+/* Simple mode: bigger targets and text for new students */
+body.simple{font-size:16px}
+body.simple .part{padding:9px 10px}
+body.simple .part b{font-size:16px}
+body.simple .part span{font-size:12px}
+body.simple .tb, body.simple .seg button{font-size:15px;padding:8px 12px}
+body.simple .field label{font-size:15px}
+body.simple .field input[type=number], body.simple .field input[type=text], body.simple .field select{font-size:14px;padding:7px 8px}
+body.simple .layers li{font-size:15px;padding:6px 6px}
+body.simple .joint label{font-size:16px}
+body.simple .joint input[type=range]{height:26px}
+body.simple .pose button{font-size:16px;padding:7px 14px}
+body.simple .note{font-size:14px}
+body.simple .hint{left:50%;transform:translateX(-50%);bottom:12px;background:var(--panel);border:1.5px solid var(--accent);color:var(--fg);border-radius:999px;padding:6px 16px;font:600 16px var(--f-cond);letter-spacing:.02em;box-shadow:0 2px 8px #0002;max-width:calc(100% - 24px);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.simple.has-card .hint{left:12px;transform:none;max-width:calc(100% - 360px)}
+@media (max-width: 900px){ body.simple.has-card .hint{display:none} }
+header.top .tb.learn, .tb.learn{background:var(--btr-blue);border-color:var(--btr-blue);color:#fff}
+
+/* Welcome screen */
+.welcome .lead{font-size:16px;margin:4px 0 14px;color:var(--muted)}
+.welcome .choice{padding:14px 16px}
+.welcome .choice b{font-size:20px}
+.welcome .choice span{font-size:14px}
+.welcome .choice .big{width:40px;height:40px;border-radius:10px;flex:none;display:flex;align-items:center;justify-content:center;font:800 22px var(--f-display);color:#fff;border:0;margin:0;background:var(--btr-blue)}
+.welcome .choice.go .big{background:var(--btr-orange)}
+.welcome .game{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 12px}
+.welcome .game button{border:1px solid var(--line);background:var(--panel-2);border-radius:999px;padding:7px 14px;font:600 16px var(--f-cond)}
+.welcome .game button[aria-pressed="true"]{background:var(--btr-blue);border-color:var(--btr-blue);color:#fff}
+
+/* Learn: missions that check themselves */
+.coach.learncard{width:min(340px,calc(100% - 24px));border:2px solid var(--btr-blue);font-size:15px}
+.learncard .goal{font-size:16px;line-height:1.35;margin:6px 0 8px;font-weight:500}
+.learncard .why{font-size:13px;color:var(--muted);margin:0 0 8px}
+.learncard .status{display:flex;align-items:flex-start;gap:8px;padding:8px 10px;border-radius:8px;background:var(--panel-2);font:600 15px var(--f-cond);letter-spacing:.01em}
+.learncard .status .dot{width:10px;height:10px;border-radius:50%;background:var(--warn);flex:none;margin-top:4px}
+.learncard.pass{border-color:var(--ok)}
+.learncard.pass .status{background:color-mix(in srgb,var(--ok) 16%,var(--panel))}
+.learncard.pass .status .dot{background:var(--ok)}
+.learncard .hintbox{font-size:14px;margin:8px 0 0;padding:8px 10px;border-left:3px solid var(--btr-orange);background:var(--accent-soft);border-radius:0 6px 6px 0}
+.learncard .bar{height:6px;border-radius:3px;background:var(--panel-2);overflow:hidden;margin:6px 0 2px}
+.learncard .bar i{display:block;height:100%;background:var(--btr-orange)}
+.mission-list{list-style:none;margin:10px 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.mission-list li{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--panel-2)}
+.mission-list li .n{width:30px;height:30px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font:800 16px var(--f-display);background:var(--panel);border:2px solid var(--line)}
+.mission-list li.done .n{background:var(--ok);border-color:var(--ok);color:#fff}
+.mission-list li .nm{flex:1;min-width:0}
+.mission-list li .nm b{display:block;font:700 17px var(--f-cond)}
+.mission-list li .nm span{font-size:13px;color:var(--muted)}
+body.present .learncard{display:none}
+.learncard .ltitle{border:0;background:transparent;padding:0;text-align:left;font:700 13px var(--f-cond);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);cursor:pointer;width:100%}
+.learncard.min .goal, .learncard.min .why, .learncard.min .hintbox, .learncard.min .row, .learncard.min .bar{display:none}
+.learncard.min .status{margin-top:6px}
+@media (max-width: 900px){ .learncard .why{display:none} .coach.learncard{bottom:8px;max-height:55%;overflow:auto} }
 </style>
 </head>
 <body>
@@ -223,6 +278,7 @@ body.present .coach{display:none}
     <div class="grp">
       <button class="tb mobile-only" id="bLib">Parts</button>
       <button class="tb mobile-only" id="bProps">Edit</button>
+      <button class="tb learn edit-only" id="bLearn" title="Short missions that teach the basics">Learn</button>
       <button class="tb" id="bFit" title="Fit robot to screen (F)">Fit</button>
       <button class="tb edit-only" id="bFile">File</button>
       <button class="tb" id="bSettings" title="Theme, grid snap, quick start">Settings</button>
@@ -245,6 +301,7 @@ body.present .coach{display:none}
     <div class="hint" id="hint"></div>
     <div class="coords" id="coords"></div>
     <div class="coach" id="coach" hidden></div>
+    <div class="coach learncard" id="learn" hidden aria-live="polite"></div>
   </main>
 
   <aside id="props" aria-label="Inspector"></aside>
@@ -431,7 +488,7 @@ function afterLoad(resetHist) {
   if (!byId(selId)) selId = null;
   if (resetHist) { undoStack.length = 0; redoStack.length = 0; lastJSON = JSON.stringify(doc); activePose = null; }
   $('#docName').value = doc.name || 'Untitled layout';
-  autosave(); refreshUI(true);
+  autosave(); renderLib(); refreshUI(true); renderLearn();
 }
 
 // ---------- item helpers ----------
@@ -715,7 +772,7 @@ function sceneBounds(v) {
   else { minY = Math.min(-r.width / 2 - b - 8, -r.width / 2 - ext - 2); maxY = Math.max(r.width / 2 + b + 4, r.width / 2 + ext + 2); minX = Math.min(minX, -r.length / 2 - ext - 2); maxX = Math.max(maxX, r.length / 2 + ext + 2); }
   const o0 = robotOff(); minX += o0.x; maxX += o0.x; if (v === 'top') { minY += o0.y; maxY += o0.y; }
   const saved = view; view = v;
-  for (const it of viewItems()) { if (it.hidden || it.type === 'refline' || it.type === 'text') continue; for (const p of worldPts(it)) { if (it.type === 'field' && (Math.abs(p.x) > 120 || Math.abs(p.y) > 120)) continue; minX = Math.min(minX, p.x); maxX = Math.max(maxX, p.x); minY = Math.min(minY, p.y); maxY = Math.max(maxY, p.y); } }
+  for (const it of viewItems()) { if (doc.learn && v === 'side' && it.type === 'refline' && it.orient === 'h') { maxY = Math.max(maxY, it.y + 4); continue; } if (it.hidden || it.type === 'refline' || it.type === 'text') continue; for (const p of worldPts(it)) { if (it.type === 'field' && (Math.abs(p.x) > 120 || Math.abs(p.y) > 120)) continue; minX = Math.min(minX, p.x); maxX = Math.max(maxX, p.x); minY = Math.min(minY, p.y); maxY = Math.max(maxY, p.y); } }
   view = saved;
   return { minX: minX - 3, maxX: maxX + 3, minY: minY - 2, maxY: maxY + 4 };
 }
@@ -753,6 +810,7 @@ function draw() {
   const s = byId(selId); if (s && inView(s)) drawSelection(s);
   drawMeasure();
   updateChips(chk);
+  updateLearn();
 }
 function drawGrid() {
   const z = cam().z;
@@ -1019,10 +1077,17 @@ function drawSelection(it) {
   if (!topMode(it) && followMode(it) === 'slide') { const [u] = slideUV(it), o = originW(it), ext = 4000; const a = toScreen(o.x - u.x * ext, o.y - u.y * ext), b = toScreen(o.x + u.x * ext, o.y + u.y * ext); ctx.strokeStyle = alpha(C.accent, .45); ctx.setLineDash([10, 4, 2, 4]); ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); ctx.setLineDash([]);
     if (it.slideLimit) { const [, v] = slideUV(it); for (const al of [it.slideMin, it.slideMax]) { const q = { x: u.x * al + v.x * it.y, y: u.y * al + v.y * it.y }, s = toScreen(q.x, q.y); ctx.strokeStyle = C.accent; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(s.x - v.x * 9, s.y + v.y * 9); ctx.lineTo(s.x + v.x * 9, s.y - v.y * 9); ctx.stroke(); } ctx.lineWidth = 1.5; } }
   const p = byId(it.parent); if (p && !topMode(it)) { const o = followMode(it) === 'rigid' ? M.ap(parentOut(it), 0, 0) : anchorW(it), me = M.ap(worldM(it), 0, 0); const a = toScreen(o.x, o.y), b = toScreen(me.x, me.y); ctx.strokeStyle = alpha(C.accent, .6); ctx.setLineDash([2, 4]); ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); ctx.setLineDash([]); }
-  for (const h of handles(it)) { const s = toScreen(h.p.x, h.p.y); ctx.fillStyle = C.accent; ctx.strokeStyle = C.paper; ctx.lineWidth = 2; const hr = mode === 'simple' ? 9 : 7;
+  for (const h of handles(it)) { const s = toScreen(h.p.x, h.p.y); ctx.fillStyle = C.accent; ctx.strokeStyle = C.paper; ctx.lineWidth = 2; const hr = mode === 'simple' ? 11 : 7;
     if (h.k === 'lpt') { ctx.fillStyle = C.envelope; ctx.strokeStyle = C.paper; ctx.lineWidth = 2; ctx.beginPath(); ctx.rect(s.x - hr + 1, s.y - hr + 1, hr * 2 - 2, hr * 2 - 2); ctx.fill(); ctx.stroke(); ctx.font = FONT(700, 12); ctx.fillStyle = C.envelope; ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.fillText(h.name, s.x + hr + 2, s.y + 2); continue; }
     if (h.k === 'rot') { ctx.fillStyle = C.paper; ctx.strokeStyle = C.accent; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(s.x, s.y, hr, 0, 7); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.arc(s.x, s.y, hr * .45, -2.4, 1.2); ctx.stroke(); continue; }
-    ctx.beginPath(); if (h.k === 'tip' || h.k === 'ext' || h.k === 'ltip') ctx.arc(s.x, s.y, hr, 0, 7); else if (h.k === 'corner' || h.k === 'tcorner') ctx.rect(s.x - hr + 2, s.y - hr + 2, hr * 2 - 4, hr * 2 - 4); else ctx.rect(s.x - hr + 1, s.y - hr + 1, hr * 2 - 2, hr * 2 - 2); ctx.fill(); ctx.stroke(); }
+    ctx.beginPath(); if (h.k === 'tip' || h.k === 'ext' || h.k === 'ltip') ctx.arc(s.x, s.y, hr, 0, 7); else if (h.k === 'corner' || h.k === 'tcorner') ctx.rect(s.x - hr + 2, s.y - hr + 2, hr * 2 - 4, hr * 2 - 4); else ctx.rect(s.x - hr + 1, s.y - hr + 1, hr * 2 - 2, hr * 2 - 2); ctx.fill(); ctx.stroke();
+    // simple mode: say what the main dot does, right under it
+    if (mode === 'simple' && !drag && !present() && (h.k === 'tip' || h.k === 'ext' || h.k === 'ltip')) {
+      const t = h.k === 'ext' ? 'drag to lift' : h.k === 'ltip' ? 'drag to fold' : 'drag to swing';
+      ctx.font = FONT(700, 13); const tw = ctx.measureText(t).width + 14, y = s.y + hr + 5;
+      ctx.fillStyle = C.accent; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(s.x - tw / 2, y, tw, 19, 9) : ctx.rect(s.x - tw / 2, y, tw, 19); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(t, s.x, y + 10);
+    } }
   // readout
   const r = readout(it); if (r) {
     const pts2 = worldPts(it); let top = pts2[0]; for (const q of pts2) if (q.x > top.x) top = q; const s = toScreen(top.x, top.y);
@@ -1121,7 +1186,7 @@ function hitChassis(w) {
   const r = doc.robot, o = robotOff(), b = r.bumper; if (Math.abs(w.x - o.x) > r.length / 2 + b) return false;
   return view === 'side' ? (w.y >= -.5 && w.y <= Math.max(r.railBottom + r.railH, r.bumperBottom + r.bumperH, r.wheelD)) : Math.abs(w.y - o.y) <= r.width / 2 + b;
 }
-function hitHandle(sx, sy) { const it = byId(selId); if (!it || !inView(it)) return null; for (const h of handles(it)) { const s = toScreen(h.p.x, h.p.y); if (Math.hypot(s.x - sx, s.y - sy) < (mode === 'simple' ? 16 : 11)) return h; } return null; }
+function hitHandle(sx, sy) { const it = byId(selId); if (!it || !inView(it)) return null; for (const h of handles(it)) { const s = toScreen(h.p.x, h.p.y); if (Math.hypot(s.x - sx, s.y - sy) < (mode === 'simple' ? 20 : 11)) return h; } return null; }
 
 // ---------- pointer interaction ----------
 let drag = null; const pointers = new Map(); let spaceDown = false;
@@ -1255,6 +1320,7 @@ const SIMPLE_FIELDS = {
   field: [['x', 'Distance from robot center'], ['flip', 'Mirror (face the other way)'], ['rot', 'Rotation']],
 };
 let moreOpts = false, libAll = false;
+const beginner = () => mode === 'simple' && !moreOpts;
 function fieldsFor(it) {
   const all = FIELDS[it.type] || [];
   if (mode !== 'simple' || moreOpts) return all;
@@ -1424,37 +1490,42 @@ function renderRobotPanel(P, change) {
     ms.addEventListener('change', () => { const M0 = SWERVE[ms.value]; r.moduleType = ms.value; if (!M0.kits) r.moduleKit = 'none'; r.wheelD = M0.wheelD; r.railBottom = M0.railBottom + modKit(r).dRail; r.railH = 2; commit(); toast(`${M0.name}: wheels, frame tube height and footprint updated`); });
     P.append(el('div', { class: 'field' }, el('label', { for: 'f_moduleType' }, 'Swerve module'), ms));
     const M0 = SWERVE[r.moduleType] || SWERVE.generic;
-    if (M0.kits) {
+    if (M0.kits && !beginner()) {
       const ks = el('select', { id: 'f_moduleKit' }, Object.entries(MODKIT).map(([k, v]) => el('option', { value: k }, v.name))); ks.value = MODKIT[r.moduleKit] ? r.moduleKit : 'none';
       ks.addEventListener('change', () => { const old = modKit(r); r.moduleKit = ks.value; const k = modKit(r); r.railBottom = Math.round((r.railBottom - old.dRail + k.dRail) * 1000) / 1000; commit(); toast(`Frame tube bottom now ${fmt(r.railBottom, 2)} in. Check your bumper height.`); });
       P.append(el('div', { class: 'field' }, el('label', { for: 'f_moduleKit' }, 'Height kit'), ks));
     }
-    if (M0.poly && M0.poly.some(([u, v]) => Math.abs(u - v) > .6)) P.append(fieldRow(r, ['moduleLong', 'Long side runs along', 'sel', null, null, [['length', 'Robot length'], ['width', 'Robot width']]], chR, commit));
-    P.append(el('p', { class: 'note' }, `${M0.note} ${M0.mirrored ? 'Drawn mirrored left to right. ' : ''}Wheel center ${fmt((moduleGeom(r).steer || [0, 0])[0], 2)} × ${fmt((moduleGeom(r).steer || [0, 0])[1], 2)} in from the frame corner.`));
+    if (!beginner() && M0.poly && M0.poly.some(([u, v]) => Math.abs(u - v) > .6)) P.append(fieldRow(r, ['moduleLong', 'Long side runs along', 'sel', null, null, [['length', 'Robot length'], ['width', 'Robot width']]], chR, commit));
+    if (!beginner()) P.append(el('p', { class: 'note' }, `${M0.note} ${M0.mirrored ? 'Drawn mirrored left to right. ' : ''}Wheel center ${fmt((moduleGeom(r).steer || [0, 0])[0], 2)} × ${fmt((moduleGeom(r).steer || [0, 0])[1], 2)} in from the frame corner.`));
   }
   const moreRobot = [['module', 'Generic module size', 'num', 'in', .25], ['wheelD', 'Wheel diameter', 'num', 'in', .25], ['railBottom', 'Frame tube bottom', 'num', 'in', .125], ['railH', 'Frame tube height', 'num', 'in', .125]];
   if (moreOpts) for (const f of moreRobot) if (f[0] !== 'module' || r.moduleType === 'generic' || r.drive !== 'swerve') P.append(fieldRow(r, f, chR, commit));
   P.append(el('h3', {}, 'Bumpers'));
-  for (const f of [['bumper', 'Thickness', 'num', 'in', .125], ['bumperH', 'Bumper height', 'num', 'in', .125], ['bumperBottom', 'Height off the ground', 'num', 'in', .125]]) P.append(fieldRow(r, f, (k, v) => { chR(k, v); syncStats(); }, commit));
-  P.append(el('h3', {}, 'Robot position'));
+  for (const f of [['bumper', 'Thickness', 'num', 'in', .125], ['bumperH', 'Bumper height', 'num', 'in', .125], ['bumperBottom', 'Height off the ground', 'num', 'in', .125]]) if (!beginner() || f[0] === 'bumper') P.append(fieldRow(r, f, (k, v) => { chR(k, v); syncStats(); }, commit));
+  if (beginner()) P.append(el('p', { class: 'note', style: 'margin-top:2px' }, 'Drag the frame or bumpers to move the whole robot.'));
+  if (!beginner()) { P.append(el('h3', {}, 'Robot position'));
   P.append(fieldRow(r, ['offX', 'Forward / back', 'num', 'in', .5], chR, commit));
   if (view === 'top') P.append(fieldRow(r, ['offY', 'Side to side (+ = left)', 'num', 'in', .5], chR, commit));
   const rl = el('input', { type: 'checkbox', id: 'f_robotLock' }); rl.checked = !!r.locked; rl.addEventListener('change', () => { r.locked = rl.checked; commit(); });
   P.append(el('div', { class: 'field' }, el('label', { for: 'f_robotLock' }, 'Lock robot position'), rl));
-  P.append(el('p', { class: 'note' }, 'Drag the frame or bumpers to move the whole robot. Everything on it moves too; field elements stay put.'));
+  P.append(el('p', { class: 'note' }, 'Drag the frame or bumpers to move the whole robot. Everything on it moves too; field elements stay put.')); }
   P.append(el('h3', {}, 'Game manual limits'));
   const ss = el('select', { id: 'f_season' }, [...Object.entries(RULESETS).map(([k, v]) => el('option', { value: k }, v.name)), el('option', { value: 'custom' }, 'Custom (kickoff numbers)')]);
   ss.value = RULESETS[ru.season] ? ru.season : 'custom';
-  ss.addEventListener('change', () => { if (RULESETS[ss.value]) { const s = RULESETS[ss.value]; Object.assign(ru, { season: ss.value, perimeter: s.perimeter, extension: s.extension, height: s.height, startHeight: s.startHeight }); } else ru.season = 'custom'; commit(); });
-  P.append(el('div', { class: 'field' }, el('label', { for: 'f_season' }, 'Season'), ss));
+  ss.addEventListener('change', () => { if (RULESETS[ss.value]) setSeason(ss.value); else { ru.season = 'custom'; commit(); } });
+  P.append(el('div', { class: 'field' }, el('label', { for: 'f_season' }, 'Game'), ss));
   const chU = (k, v) => { ru[k] = v; ru.season = 'custom'; const s = $('#f_season'); if (s) s.value = 'custom'; onR(); };
-  for (const f of [['perimeter', 'Max frame perimeter', 'num', 'in', 1], ['extension', 'Max extension', 'num', 'in', .5], ['height', 'Max height (0 = none)', 'num', 'in', .5], ['startHeight', 'Max starting height', 'num', 'in', .5]]) P.append(fieldRow(ru, f, chU, commit));
-  P.append(el('p', { class: 'note' }, 'Season values come from R104, R105 and R107 in that year’s manual. Pick Custom and type new numbers at kickoff.'));
+  if (beginner()) {
+    P.append(el('p', { class: 'note' }, `Frame perimeter up to ${fmt(ru.perimeter, 0)} in · reach out up to ${fmt(ru.extension, 0)} in past the frame · ${ru.height > 0 ? `height up to ${fmt(ru.height, 0)} in` : 'no height limit'}. More settings lets you type new numbers.`));
+  } else {
+    for (const f of [['perimeter', 'Max frame perimeter', 'num', 'in', 1], ['extension', 'Max extension', 'num', 'in', .5], ['height', 'Max height (0 = none)', 'num', 'in', .5], ['startHeight', 'Max starting height', 'num', 'in', .5]]) P.append(fieldRow(ru, f, chU, commit));
+    P.append(el('p', { class: 'note' }, 'Season values come from R104, R105 and R107 in that year’s manual. Pick Custom and type new numbers at kickoff.'));
+  }
   P.append(el('h3', {}, 'Checks'), el('div', { id: 'stats' }));
   syncStats();
   const lab = el('input', { type: 'checkbox', id: 'f_labels' }); lab.checked = doc.showLabels !== false; lab.addEventListener('change', () => { doc.showLabels = lab.checked; commit(); });
   if (moreOpts) P.append(el('h3', {}, 'Display'), el('div', { class: 'field' }, el('label', { for: 'f_labels' }, 'Show part names'), lab));
-  P.append(el('div', { class: 'row' }, el('button', { class: 'tb', onclick: () => { moreOpts = !moreOpts; document.body.classList.toggle('more', moreOpts); renderProps(); } }, moreOpts ? 'Fewer settings' : 'More settings (wheel size, frame tube, display)')));
+  P.append(el('div', { class: 'row' }, el('button', { class: 'tb', onclick: () => { moreOpts = !moreOpts; document.body.classList.toggle('more', moreOpts); renderProps(); } }, moreOpts ? 'Fewer settings' : 'More settings')));
 }
 function syncStats() {
   const box = $('#stats'); if (!box) return; const r = doc.robot, ru = doc.rules, chk = computeChecks();
@@ -1536,11 +1607,19 @@ function renderLayers() {
   roots.forEach(r => walk(r, 0));
   if (!roots.length) ul.append(el('li', { class: 'empty' }, 'Nothing here yet. Add a part above.'));
 }
+// One season drives both the field elements on the left and the rule limits on the right
+const curSeason = () => FIELD[doc.rules.season] ? doc.rules.season : (FIELD[season] ? season : '2026');
+function setSeason(k) {
+  if (FIELD[k]) { season = k; store.set('blockout.season', k); }
+  if (RULESETS[k]) Object.assign(doc.rules, rulesFor(k));
+  renderLib(); commit(); renderProps();
+  if (RULESETS[k]) toast(`Game set to ${RULESETS[k].name}: field elements and rule limits updated`);
+}
 function renderFieldLib(box) {
-  const ssn = FIELD[season] ? season : '2026';
+  const ssn = curSeason();
   box.append(el('h3', {}, 'Field elements'));
-  const sel = el('select', { id: 'fieldSeason', class: 'tb', style: 'width:100%;margin-bottom:6px' }, Object.entries(FIELD).map(([k, v]) => el('option', { value: k }, v.name)));
-  sel.value = ssn; sel.onchange = () => { season = sel.value; store.set('blockout.season', season); renderLib(); };
+  const sel = el('select', { id: 'fieldSeason', class: 'tb', style: 'width:100%;margin-bottom:6px', 'aria-label': 'Game' }, Object.entries(FIELD).map(([k, v]) => el('option', { value: k }, v.name)));
+  sel.value = ssn; sel.onchange = () => setSeason(sel.value);
   box.append(sel);
   const F = FIELD[ssn];
   const btns = F[view].map(e => el('button', { class: 'part', onclick: () => addField(e, ssn), title: `Add ${e.name}` }, el('i', { style: 'background:var(--c-gray)' }), el('b', {}, e.name), el('span', {}, e.sub)));
@@ -1633,13 +1712,34 @@ function applyPose(p) {
 }
 
 // ---------- ui plumbing ----------
+// the line at the bottom of the canvas: what to do next, in plain words
+function nextHint() {
+  if (tool === 'measure') return 'Drag to measure · Esc clears';
+  const it = byId(selId);
+  if (mode !== 'simple') return it ? 'Drag handles to size or swing · arrows nudge' : 'Drag empty space to pan · scroll to zoom';
+  if (it && inView(it)) {
+    if (it.locked) return `${it.label || 'This part'} is locked. Click Unlock on the right to move it.`;
+    if (topMode(it)) return 'Drag to move it · drag a corner to resize';
+    switch (it.type) {
+      case 'arm': return 'Drag the orange dot to swing the arm · click Block or Roller to put one on the end';
+      case 'elevator': return 'Drag the orange dot to lift it · click Pivot arm to put an arm on top';
+      case 'linkage': return 'Drag the orange dot to fold it in and out';
+      case 'box': return 'Drag to move · drag a corner to resize · the round dot rotates it';
+      case 'field': return 'Drag it into place, then click Lock on the right';
+      default: return 'Drag to move it · change its size on the right';
+    }
+  }
+  if (curMission()) return 'Follow the mission card →  Stuck? Click Hint.';
+  if (!doc.items.some(i => isRobotPart(i))) return view === 'side' ? '← Start by clicking a part on the left, like Pivot arm or Elevator' : '← Click a part on the left to add it';
+  return 'Click a part to change it · drag empty space to look around · scroll to zoom';
+}
 function refreshUI(full) {
   if (cfgId && cfgId !== selId) cfgId = null;
   if (full) jointSig = '';
   $('#vSide').setAttribute('aria-pressed', view === 'side'); $('#vTop').setAttribute('aria-pressed', view === 'top');
   $('#tSel').setAttribute('aria-pressed', tool === 'select'); $('#tMeas').setAttribute('aria-pressed', tool === 'measure');
   $('#bUndo').disabled = !undoStack.length; $('#bRedo').disabled = !redoStack.length;
-  $('#hint').textContent = tool === 'measure' ? 'Drag to measure · Esc clears' : (byId(selId) ? 'Drag handles to size or swing · arrows nudge' : 'Drag empty space to pan · scroll to zoom');
+  $('#hint').textContent = nextHint();
   renderProps(); renderLayers(); renderLibTip(); renderJoints(); renderPoses(); draw();
 }
 function setView(v) { if (view === v) return; view = v; measure = null; const sv = byId(selId); if (sv && !inView(sv, v)) selId = null; jointSig = ''; renderLib(); refreshUI(); }
@@ -1667,6 +1767,8 @@ function openSettings() {
     el('h3', {}, 'Grid snap'),
     el('div', { class: 'field' }, el('label', { for: 's_snap' }, 'Snap parts to'), snapS),
     el('p', { class: 'note' }, 'Settings are remembered on this device.'),
+    el('h3', {}, 'Getting started'),
+    el('div', { class: 'row' }, el('button', { class: 'tb', onclick: () => openWelcome() }, 'Welcome screen'), el('button', { class: 'tb', onclick: () => openLearn() }, 'Learn missions')),
     el('div', { class: 'row' }, el('button', { class: 'tb', onclick: () => { store.set('blockout.coach', '0'); coachP = {}; store.set('blockout.coachp', '{}'); coachStep(true); closeModal(); } }, 'Show quick start'), el('button', { class: 'tb primary', onclick: closeModal }, 'Done')));
 }
 $('#bSettings').onclick = openSettings;
@@ -1675,7 +1777,9 @@ let coachP = {}; try { coachP = JSON.parse(store.get('blockout.coachp') || '{}')
 function mark(k) { if (coachP[k]) return; coachP[k] = true; store.set('blockout.coachp', JSON.stringify(coachP)); coachStep(); }
 function coachStep(force) {
   const c = $('#coach'); if (!c) return;
-  if (mode !== 'simple' || store.get('blockout.coach') === 'done') { c.hidden = true; return; }
+  const done = () => { c.hidden = true; document.body.classList.toggle('has-card', !!curMission()); };
+  if (mode !== 'simple' || store.get('blockout.coach') === 'done' || doc.learn) return done();
+  document.body.classList.add('has-card');
   const steps = [
     ['Set your frame size', 'Click empty space, then type length and width on the right.', coachP.frame],
     ['Add an arm or elevator', 'Pick one from the parts on the left.', coachP.joint],
@@ -1684,12 +1788,168 @@ function coachStep(force) {
     ['Save a pose', 'Name it below (Stow, Score…) and click Save pose.', coachP.pose],
   ];
   const cur = steps.findIndex(x => !x[2]);
-  if (cur < 0) { c.hidden = true; store.set('blockout.coach', 'done'); toast('Quick start done. You’ve got it.'); return; }
+  if (cur < 0) { store.set('blockout.coach', 'done'); done(); toast('Quick start done. You’ve got it.'); return; }
   c.innerHTML = ''; c.hidden = false;
   c.append(el('b', { class: 'h' }, cur < 0 ? 'Quick start · done' : `Quick start · step ${cur + 1} of ${steps.length}`), el('ol', {}, steps.map(([t, d, done], i) => el('li', { style: done ? 'color:var(--muted)' : i === cur ? '' : 'color:var(--muted);opacity:.7' }, done ? '✓ ' + t : el('b', {}, t), i === cur ? el('div', { class: 'note', style: 'margin:0' }, d) : null))),
-    el('div', { class: 'row' }, el('button', { class: 'tb', onclick: () => { store.set('blockout.coach', 'done'); c.hidden = true; } }, 'Hide'), (doc.name || '').startsWith('Sample') ? el('button', { class: 'tb', onclick: () => { doc = blankDoc(); libId = null; selId = null; commit(); afterLoad(false); fit('side'); fit('top'); draw(); coachStep(); toast('Blank layout ready. Undo brings the sample back.'); } }, 'Start blank') : null));
+    el('div', { class: 'row' }, el('button', { class: 'tb', onclick: () => { store.set('blockout.coach', 'done'); done(); } }, 'Hide'), (doc.name || '').startsWith('Sample') ? el('button', { class: 'tb', onclick: () => { doc = blankDoc(); libId = null; selId = null; commit(); afterLoad(false); fit('side'); fit('top'); draw(); coachStep(); toast('Blank layout ready. Undo brings the sample back.'); } }, 'Start blank') : null));
 }
-$('#docName').addEventListener('input', e => { doc.name = e.target.value; }); $('#docName').addEventListener('change', commit);
+// ---------- Learn: short missions that check themselves ----------
+// Each mission sets up a small layout, states one goal in plain words, and watches the layout until the goal is met.
+let learnDone = {}; try { learnDone = JSON.parse(store.get('blockout.learnDone') || '{}') || {}; } catch (e) {}
+let learnHint = 0, learnPassed = false, learnSig = '', learnMin = false;
+const RAIL = 3.63; // top of the default frame tube (MK5n rail bottom 1.63 + 2 in tube)
+function lDoc(id, ssn, items, robot) { const d = blankDoc(); d.name = 'Learn: ' + MISSIONS.find(m => m.id === id).title; d.learn = id; d.rules = rulesFor(ssn); Object.assign(d.robot, robot || {}); d.items = items; return d; }
+const lArm = o => Object.assign({ id: 'arm', type: 'arm', view: 'side', label: 'Arm', color: 'red', parent: null, x: 0, y: 0, rot: 0, length: 24, thick: 2, angle: 30, min: -30, max: 150, sweep: true, lat: 0, wid: 2 }, o);
+const lElev = o => Object.assign({ id: 'elev', type: 'elevator', view: 'side', label: 'Elevator', color: 'blue', parent: null, x: -4, y: RAIL, rot: 0, stages: 2, w: 3, h: 30, overlap: 4, limitLift: false, maxTravel: 26, ext: 0, minExt: 0, rig: 'cascade', carriage: false, carH: 8, sweep: false, lat: 0, wid: 10 }, o);
+const lTarget = (x, y, label) => ({ id: 'tgt', type: 'target', view: 'side', label, color: 'purple', parent: null, x, y, rot: 0, size: 3, locked: true });
+const armTipW = (it, ov) => M.ap(worldM(it, ov), it.length, 0);
+const elevTopW = (it, ov) => M.ap(M.mul(worldM(it, ov), M.T(0, jGet(it, ov))), 0, elevTopH(it)).y;
+const tgt = () => doc.items.find(i => i.type === 'target');
+const dist = (p, t) => Math.hypot(p.x - t.x, p.y - t.y);
+function onElevator(it) { let p = byId(it.parent); while (p) { if (p.type === 'elevator') return true; p = byId(p.parent); } return false; }
+// how far robot parts stick out past the frame, and the tallest point, in the side view (ov = joint values for a pose)
+function sideReach(ov) {
+  const r = doc.robot, L = r.length / 2, ro = robotOff(); let ext = 0, h = Math.max(r.railBottom + r.railH, r.bumperBottom + r.bumperH, r.wheelD);
+  for (const it of doc.items) { if (it.view !== 'side' || !countsForRules(it)) continue; for (const p of sidePts(it, ov)) { const px = p.x - ro.x; ext = Math.max(ext, px - L, -L - px); h = Math.max(h, p.y); } }
+  return { ext, h };
+}
+const MISSIONS = [
+  { id: 'frame', title: 'Fit the frame', short: 'Frame size and the perimeter rule',
+    setup: () => lDoc('frame', '2026', [], { length: 34, width: 30 }),
+    goal: 'This robot is too big for the rules, so the Perimeter chip at the top is red. Make the frame smaller until it turns green.',
+    why: 'Perimeter is the distance all the way around the frame. The game manual sets a limit, so it is the first number a team picks.',
+    hints: ['Click an empty spot on the grid. The right side then shows Robot & rules.', 'Change Frame length and Frame width. Perimeter = 2 × (length + width).', 'Try 27 × 27. That is 108 in, just under the 110 in limit.'],
+    check() { const r = doc.robot, p = 2 * (r.length + r.width), lim = doc.rules.perimeter, small = r.length < 15 || r.width < 15, ok = p <= lim + 1e-6 && !small;
+      return { ok, msg: small ? 'Too small to hold anything! Keep each side at least 15 in.' : ok ? `Perimeter ${fmt(p)} in fits the ${fmt(lim, 0)} in limit.` : `Perimeter is ${fmt(p)} in. The limit is ${fmt(lim, 0)} in.` }; } },
+  { id: 'reach', title: 'Swing to the target', short: 'Moving a pivot arm',
+    setup: () => lDoc('reach', '2026', [lArm({ x: 6, y: 8, angle: 120 }), lTarget(18, 28.8, 'Target')]),
+    goal: 'Swing the red arm until its tip touches the purple target. Drag the orange dot at the end of the arm, or use the Arm slider at the bottom.',
+    why: 'Before anyone builds an arm, the team checks that it can actually reach where it needs to score.',
+    hints: ['Click the red arm. An orange dot shows up at its tip.', 'Drag the dot toward the target, or slide the Arm slider at the bottom of the screen.', 'The target is at about 60°.'],
+    check() { const a = doc.items.find(i => i.type === 'arm'), t = tgt(); if (!a || !t) throw 0; const d = dist(armTipW(a), t);
+      return { ok: d <= t.size, msg: d <= t.size ? 'The tip is on the target.' : `The tip is ${fmt(d)} in from the target.` }; } },
+  { id: 'lift', title: 'Lift to the line', short: 'Elevator stages and overlap',
+    setup: () => lDoc('lift', '2025', [lElev(), { id: 'goal', type: 'refline', view: 'side', label: 'Goal 62"', color: 'purple', parent: null, orient: 'h', x: 0, y: 62, rot: 0, locked: true }]),
+    goal: 'Lift the blue elevator until its top reaches the purple line. Heads up: it might not reach yet.',
+    why: 'Each elevator stage slides inside the one below it. How far it lifts depends on how long the stages are and how much they overlap.',
+    hints: ['Click the elevator, then drag the orange dot at its top. Or use the Elevator slider at the bottom.', 'Stuck at the top? Each stage slides its length minus the overlap. Look at Stage length and Stage overlap on the right.', 'Try a Stage length of 34 in. Longer stages lift higher, but they also stand taller when folded down.'],
+    check() { const e = doc.items.find(i => i.type === 'elevator'), line = doc.items.find(i => i.type === 'refline'); if (!e || !line) throw 0; const top = elevTopW(e), ok = top >= line.y - .25, atMax = jGet(e) >= elevTravel(e) - .01;
+      return { ok, msg: ok ? `The top is at ${fmt(top)} in. It reaches the line.` : atMax ? `All the way up, but the top only gets to ${fmt(top)} in. The line is at ${fmt(line.y)} in. Change the elevator so it lifts farther.` : `The top is at ${fmt(top)} in. The line is at ${fmt(line.y)} in.` }; } },
+  { id: 'score', title: 'Score on the reef', short: 'Putting an arm on an elevator',
+    setup: () => lDoc('score', '2025', [lElev(), lTarget(19.1, 31.9, 'L2'), fieldItem('reef', '2025', 'side', 0, 17.5, 'reefT'), fieldItem('reefT', '2025', 'top', 0, 17.5, 'reef')]),
+    goal: 'Put an arm on top of the elevator, then get the arm tip onto the purple L2 target. First click the elevator, then click Pivot arm on the left.',
+    why: 'Parts can ride on other parts. An arm on an elevator goes up with it, so the two together reach places neither could alone.',
+    hints: ['Select the elevator first. Anything you add while it is selected gets attached to its top.', 'Swing the arm down toward the reef by dragging the orange dot at its tip.', 'Point the arm almost level, at about −5°.'],
+    check() { const t = tgt(); if (!t) throw 0; const arms = doc.items.filter(i => i.type === 'arm');
+      if (!arms.length) return { ok: false, msg: 'Step 1: click the elevator, then click Pivot arm on the left.' };
+      const on = arms.filter(onElevator); if (!on.length) return { ok: false, msg: 'The arm is not on the elevator. Select the arm and set “Attached to” to Elevator.' };
+      const d = Math.min(...on.map(a => dist(armTipW(a), t))); return { ok: d <= t.size, msg: d <= t.size ? 'Scored on L2.' : `Step 2: swing the arm. The arm tip is ${fmt(d)} in from L2.` }; } },
+  { id: 'poses', title: 'Stow and Score', short: 'Saving poses',
+    setup: () => lDoc('poses', '2025', [lElev(), lArm({ parent: 'elev', x: 0, y: 30, length: 24, angle: 30, min: -100, max: 120 }), lTarget(19.1, 47.6, 'L3'), fieldItem('reef', '2025', 'side', 0, 17.5, 'reefT'), fieldItem('reefT', '2025', 'top', 0, 17.5, 'reef')]),
+    goal: 'Save two poses. Stow: everything tucked inside the frame. Score: the arm tip on the L3 target. Move the robot, type the name at the bottom, then click Save pose.',
+    why: 'Real robots switch between a few set positions. Saving them lets you click between them and show the team how the robot moves.',
+    hints: ['For Stow, swing the arm straight down and lower the elevator.', 'Type Stow in the New pose name box at the bottom and click Save pose. Do the same for Score.', 'Saving again with the same name updates that pose.'],
+    check() { const t = tgt(); if (!t) throw 0; const find = n => doc.poses.find(p => p.name.trim().toLowerCase() === n), ovOf = p => new Map(Object.entries(p.joints)); const st = find('stow'), sc = find('score'), out = []; let okS = false, okC = false;
+      if (st) { const { ext } = sideReach(ovOf(st)); okS = ext <= .5; out.push(okS ? '✓ Stow stays inside the frame' : `✗ In Stow, something sticks out ${fmt(ext)} in`); } else out.push('✗ No pose named Stow yet');
+      if (sc) { const ov = ovOf(sc), d = Math.min(Infinity, ...doc.items.filter(i => i.type === 'arm').map(a => dist(armTipW(a, ov), t))); okC = d <= t.size; out.push(okC ? '✓ Score reaches L3' : `✗ In Score, the tip is ${fmt(d)} in from L3`); } else out.push('✗ No pose named Score yet');
+      return { ok: okS && okC, msg: out.join('\n') }; } },
+  { id: 'trench', title: 'Fit under the trench', short: 'Trade-offs: short but still tall enough',
+    setup: () => lDoc('trench', '2026', [lElev({ label: 'Shooter lift', x: -2, h: 26, overlap: 4, maxTravel: 22 }), fieldItem('tr', '2026', 'side', 1, 24, 'trT'), fieldItem('trT', '2026', 'top', 1, 24, 'tr')]),
+    goal: 'The trench is a shortcut with a 22¼ in gap. Make the robot short enough to drive under it, but the shooter lift must still rise to at least 28 in and never go over the 30 in height limit.',
+    why: 'Design is about trade-offs. A shorter elevator fits under things, but lifts less. Stage length and overlap let you tune both.',
+    hints: ['Click the elevator and lower it all the way. Then shorten the Stage length until the robot fits under the gap.', 'Now check the lift: drag it all the way up. Too high? A bigger Stage overlap means each stage slides less.', 'Try Stage length 18 in with Stage overlap 10 in.'],
+    check() { const e = doc.items.find(i => i.type === 'elevator'); if (!e) return { ok: false, msg: 'Keep the shooter lift. The robot still needs it.' };
+      const lo = sideReach(new Map([[e.id, jLo(e)]])).h, top = elevTopW(e, new Map([[e.id, elevTravel(e)]])), hi = sideReach(new Map([[e.id, elevTravel(e)]])).h;
+      const a = lo <= 22.25, b = top >= 28, c = hi <= 30;
+      return { ok: a && b && c, msg: [`${a ? '✓' : '✗'} Folded down: ${fmt(lo)} in tall (gap is 22¼ in)`, `${b ? '✓' : '✗'} Lifts to ${fmt(top)} in (needs 28 in)`, `${c ? '✓' : '✗'} Tallest when lifted: ${fmt(hi)} in (limit 30 in)`].join('\n') }; } },
+];
+const curMission = () => doc.learn ? MISSIONS.find(m => m.id === doc.learn) || null : null;
+function safeCheck(m) { try { return m.check(); } catch (e) { return { ok: false, msg: 'Something this mission needs is missing. Click Restart to set it up again.' }; } }
+function renderLearn() {
+  const c = $('#learn'); if (!c) return; const m = curMission();
+  document.body.classList.toggle('has-card', !!m || !$('#coach').hidden);
+  if (!m) { c.hidden = true; learnSig = ''; return; }
+  const i = MISSIONS.indexOf(m), res = safeCheck(m);
+  if (res.ok && !learnDone[m.id]) { learnDone[m.id] = true; store.set('blockout.learnDone', JSON.stringify(learnDone)); toast(`Mission complete: ${m.title}`); }
+  learnPassed = res.ok; learnSig = m.id + '|' + res.ok + '|' + res.msg + '|' + learnHint;
+  const nDone = MISSIONS.filter(x => learnDone[x.id]).length, last = i + 1 >= MISSIONS.length;
+  c.hidden = false; c.classList.toggle('pass', res.ok); c.innerHTML = '';
+  c.classList.toggle('min', learnMin);
+  c.append(...[el('button', { class: 'h ltitle', title: learnMin ? 'Show the mission' : 'Shrink this card', 'aria-expanded': String(!learnMin), onclick: () => { learnMin = !learnMin; renderLearn(); } }, `Mission ${i + 1} of ${MISSIONS.length} · ${m.title}`, el('span', { 'aria-hidden': 'true' }, learnMin ? ' ▴' : ' ▾')),
+    el('div', { class: 'bar', title: `${nDone} of ${MISSIONS.length} missions done` }, el('i', { style: `width:${nDone / MISSIONS.length * 100}%` })),
+    el('p', { class: 'goal' }, m.goal),
+    el('p', { class: 'why' }, m.why),
+    el('div', { class: 'status' }, el('span', { class: 'dot' }), el('span', { id: 'learnMsg', style: 'white-space:pre-line' }, (res.ok ? 'Done! ' : '') + res.msg)),
+    learnHint ? el('div', { class: 'hintbox' }, m.hints.slice(0, learnHint).map((h, k) => el('div', { style: k ? 'margin-top:6px' : '' }, el('b', {}, `Hint ${k + 1}: `), h))) : null,
+    el('div', { class: 'row' },
+      res.ok ? el('button', { class: 'tb primary', onclick: () => last ? (leaveLearn(true), openLearn()) : startMission(i + 1) }, last ? 'Finish' : 'Next mission →')
+        : el('button', { class: 'tb', disabled: learnHint >= m.hints.length, onclick: () => { learnHint++; renderLearn(); } }, learnHint >= m.hints.length ? 'No more hints' : learnHint ? 'Another hint' : 'Hint'),
+      el('button', { class: 'tb', title: 'Set this mission up again from the start', onclick: () => startMission(i) }, 'Restart'),
+      el('button', { class: 'tb', onclick: openLearn }, 'Missions'))].filter(Boolean));
+}
+// called after every redraw; only rebuilds the card when the result changes
+function updateLearn() {
+  const m = curMission(), c = $('#learn'); if (!c) return;
+  if (!m) { if (!c.hidden) renderLearn(); return; }
+  const res = safeCheck(m), sig = m.id + '|' + res.ok + '|' + res.msg + '|' + learnHint;
+  if (sig === learnSig) return;
+  const s = $('#learnMsg');
+  if (res.ok === learnPassed && s && !c.hidden) { s.textContent = (res.ok ? 'Done! ' : '') + res.msg; learnSig = sig; return; }
+  renderLearn();
+}
+function startMission(i) {
+  const m = MISSIONS[i]; if (!m) return;
+  if (!doc.learn && (doc.items.length || doc.poses.length)) store.set('blockout.stash', JSON.stringify(doc));
+  doc = m.setup(); libId = null; selId = null; learnHint = 0; moreOpts = false; libAll = false; document.body.classList.remove('more'); view = 'side'; tool = 'select'; measure = null;
+  commit(); afterLoad(false); fit('side'); fit('top'); draw(); closeModal(); coachStep();
+}
+function leaveLearn(quiet) {
+  let d = null; try { d = JSON.parse(store.get('blockout.stash') || 'null'); } catch (e) {}
+  store.set('blockout.stash', '');
+  const ssn = curSeason();
+  if (d && Array.isArray(d.items)) { doc = Object.assign(blankDoc(), d); doc.robot = Object.assign(defaultRobot(), doc.robot); doc.rules = Object.assign(defaultRules(), doc.rules); if (!quiet) toast('Back to your layout'); }
+  else { doc = blankDoc(); if (RULESETS[ssn]) doc.rules = rulesFor(ssn); }
+  delete doc.learn; libId = null; selId = null;
+  commit(); afterLoad(false); fit('side'); fit('top'); draw(); closeModal(); coachStep();
+}
+function openLearn() {
+  const m = curMission(), all = MISSIONS.every(x => learnDone[x.id]), any = MISSIONS.some(x => learnDone[x.id]);
+  const list = el('ul', { class: 'mission-list' }, MISSIONS.map((x, i) => el('li', { class: learnDone[x.id] ? 'done' : '' },
+    el('span', { class: 'n' }, learnDone[x.id] ? '✓' : String(i + 1)),
+    el('div', { class: 'nm' }, el('b', {}, x.title), el('span', {}, x.short)),
+    el('button', { class: 'tb' + (learnDone[x.id] || (m && m.id === x.id) ? '' : ' primary'), onclick: () => startMission(i) }, m && m.id === x.id ? 'Restart' : learnDone[x.id] ? 'Again' : 'Start'))));
+  const resetB = el('button', { class: 'tb', onclick: () => { if (!resetB.dataset.arm) { resetB.dataset.arm = '1'; resetB.textContent = 'Click again to clear'; return; } learnDone = {}; store.set('blockout.learnDone', '{}'); renderLearn(); openLearn(); } }, 'Clear progress');
+  openModal(el('h2', {}, all ? 'All missions done!' : 'Learn Blockout'),
+    el('p', { class: 'note' }, all ? 'You know the basics. Start a blank robot and sketch your own idea, or open the example robot to see a full design.' : 'Short missions, a few minutes each. Each one checks itself, so you’ll know when you’ve got it. Your own layout is kept and comes back when you leave.'),
+    list,
+    el('div', { class: 'row' },
+      m ? el('button', { class: 'tb', onclick: () => leaveLearn() }, store.get('blockout.stash') ? 'Leave missions, back to my layout' : 'Leave missions') : null,
+      any ? resetB : null,
+      el('button', { class: 'tb primary', onclick: closeModal }, 'Close')));
+}
+$('#bLearn').onclick = openLearn;
+// ---------- welcome screen: first visit, or Settings → Welcome screen ----------
+function openWelcome() {
+  store.set('blockout.welcomed', '1');
+  let pick = RULESETS[curSeason()] ? curSeason() : '2026';
+  const gameBox = el('div', { class: 'game', role: 'group', 'aria-label': 'Game for a new robot' });
+  const drawGame = () => { gameBox.innerHTML = ''; for (const [k, v] of Object.entries(RULESETS)) gameBox.append(el('button', { 'aria-pressed': String(pick === k), onclick: () => { pick = k; drawGame(); } }, v.name)); };
+  drawGame();
+  const go = (badge, title, sub, fn, cls) => el('button', { class: 'choice' + (cls ? ' ' + cls : ''), onclick: fn }, el('span', { class: 'big' }, badge), el('span', {}, el('b', {}, title), sub));
+  const next = Math.max(0, MISSIONS.findIndex(x => !learnDone[x.id])), nDone = MISSIONS.filter(x => learnDone[x.id]).length;
+  const own = !doc.learn && !(doc.name || '').startsWith('Sample') && doc.items.length > 0;
+  const loadNew = d => { doc = d; libId = null; selId = null; commit(); afterLoad(false); fit('side'); fit('top'); draw(); closeModal(); coachStep(); };
+  openModal(el('div', { class: 'welcome' },
+    el('h2', {}, 'Welcome to Blockout'),
+    el('p', { class: 'lead' }, 'Sketch a robot to scale, check it against the game rules, and try ideas before anyone cuts metal.'),
+    el('div', { class: 'opt' },
+      go('1', nDone ? `Keep learning (${nDone} of ${MISSIONS.length} done)` : 'Learn the basics', `${MISSIONS.length} short missions that check themselves. Best place to start if you’re new.`, () => startMission(next), 'go'),
+      own ? go('↩', `Keep working on “${doc.name || 'Untitled layout'}”`, 'Pick up where you left off.', closeModal) : null,
+      go('★', 'Open the example robot', 'An elevator and arm reaching the 2025 reef, with poses to click through.', () => { loadNew(sampleDoc()); toast('Example loaded. Undo goes back to what you had.'); }),
+      go('+', 'Start a blank robot', 'Just a frame and bumpers for the game below. Add parts from the left.', () => { const d = blankDoc(); d.rules = rulesFor(pick); season = pick; store.set('blockout.season', pick); loadNew(d); })),
+    el('h3', {}, 'Game for a blank robot'), gameBox,
+    el('p', { class: 'note' }, 'You can get back here any time from Settings. Missions live under the blue Learn button.')));
+}
 function togglePresent() {
   const on = document.body.classList.toggle('present'); $('#bPresent').textContent = on ? 'Exit' : 'Present';
   if (on) { try { document.documentElement.requestFullscreen?.().catch(() => {}); } catch (e) {} } else { try { document.fullscreenElement && document.exitFullscreen?.().catch(() => {}); } catch (e) {} }
@@ -1778,7 +2038,7 @@ function openFile() {
 }
 $('#bFile').onclick = openFile; $('#bHelp').onclick = openHelp;
 // ---------- feedback → Google Form (the form emails the mentor on every response) ----------
-const APP_VERSION = '2026.09.29';
+const APP_VERSION = '2026.12.11';
 const FEEDBACK_FORM = { url: 'https://docs.google.com/forms/d/e/1FAIpQLSfihwn0PhqjO7_eB-7FL9mABb6EAt8gyWebTeqDKisLRPVrhw/viewform', fields: { type: 'entry.1585987477', message: 'entry.1619535286', name: 'entry.1839315041', context: 'entry.1766221737' } };
 let fbDraft = { type: 'Idea', message: '', name: '', ctx: true };
 function fbContext() {
@@ -1968,7 +2228,8 @@ function openLibrary() {
   normalizeItems(); lastJSON = JSON.stringify(doc); $('#docName').value = doc.name;
   applyTheme(theme); renderLib();
   new ResizeObserver(() => resize()).observe($('#stage'));
-  resize(); refreshUI(true); coachStep();
+  resize(); refreshUI(true); coachStep(); renderLearn();
+  if (!store.get('blockout.welcomed')) openWelcome();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => draw());
   initCaps();
 })();
